@@ -9,8 +9,8 @@ frontend:
 sensor:
   - platform: ha_transportnsw
     api_key: !secret transportnsw_api_key
-    origin_id: 10101120
-    destination_id: 206710
+    origin_id: 10101200 # Denistone Station
+    destination_id: 200060 # Central Station
     trip_wait_time: 10
     transport_type: 1 # Only trains
     return_info: verbose
@@ -21,10 +21,28 @@ sensor:
     alert_types:
       - lineInfo
       - routeInfo
-    name: "Killara to Chatswood"
+    name: "Denistone to Central"
+
+  - platform: ha_transportnsw
+    api_key: !secret transportnsw_api_key
+    origin_id: 10101200 # Denistone Station
+    destination_id: 212110 # Epping Station
+    trip_wait_time: 10
+    transport_type: 1 # Only trains
+    return_info: verbose
+    strict_transport_type: true
+    trips_to_create: 3
+    include_realtime_location: true
+    include_alerts: normal
+    alert_types:
+      - lineInfo
+      - routeInfo
+    name: "Denistone to Epping"
+
   - platform: time_date
     display_options:
       - 'date_time_iso'
+
 homeassistant:
   external_url: "https://homeassistant.tomunsworth.net"
   auth_providers:
@@ -44,30 +62,6 @@ template:
     sensor:
       - name: "Date Custom"
         state: "{{ now().strftime('%A %d %B %Y %H:%M:%S') }}"
-http:
-  server_port: 443
-  ssl_certificate: /etc/letsencrypt/live/homeassistant.tomunsworth.net/fullchain.pem
-  ssl_key: /etc/letsencrypt/live/homeassistant.tomunsworth.net/privkey.pem
-  use_x_forwarded_for: true
-  trusted_proxies:
-    - 10.0.0.0/8
-    - 172.0.0.0/8
-    # Cloudflare IPv4
-    - 173.245.48.0/20
-    - 103.21.244.0/22
-    - 103.22.200.0/22
-    - 103.31.4.0/22
-    - 141.101.64.0/18
-    - 108.162.192.0/18
-    - 190.93.240.0/20
-    - 188.114.96.0/20
-    - 197.234.240.0/22
-    - 198.41.128.0/17
-    - 162.158.0.0/15
-    - 104.16.0.0/13
-    - 104.24.0.0/14
-    - 172.64.0.0/13
-    - 131.0.72.0/22
 logger:
   default: warning
   logs:
