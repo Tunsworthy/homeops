@@ -22,5 +22,5 @@
         auto_remove: false   # keep container for logs/debugging
         env:
           TUNNEL_TOKEN: "{{ CLOUDFLARE_TOKEN }}"
-          TUNNEL_DNS_RESOLVER_ADDRS: 10.2.6.13
+          TUNNEL_DNS_RESOLVER_ADDRS: 10.2.6.13:53
         command: tunnel run
