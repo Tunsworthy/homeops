@@ -54,7 +54,7 @@
     - name: Deploy Container
       community.docker.docker_container:
         name: "{{container_name}}"
-        image: homeassistant/home-assistant:2026.10.4
+        image: homeassistant/home-assistant:2026.12
         pull: yes
         state: started
         restart_policy: unless-stopped

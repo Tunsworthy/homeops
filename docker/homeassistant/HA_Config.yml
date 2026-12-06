@@ -51,7 +51,7 @@ homeassistant:
         - 10.2.3.0/24
         - 10.2.0.0/24
       trusted_users:
-        10.2.3.53: 1d8a9227d3884b7f97f4ce935922713e
+        10.2.3.48: 1d8a9227d3884b7f97f4ce935922713e
         10.2.3.51: 1d8a9227d3884b7f97f4ce935922713e
       allow_bypass_login: true
     - type: homeassistant
