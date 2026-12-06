@@ -14,7 +14,7 @@
     - name: Deploy cloudflare container
       community.docker.docker_container:
         name: "{{ container_name }}"
-        image: cloudflare/cloudflared:latest
+        image: cloudflare/cloudflared:2026.12.0
         pull: yes
         state: started
         restart_policy: unless-stopped
@@ -22,4 +22,5 @@
         auto_remove: false   # keep container for logs/debugging
         env:
           TUNNEL_TOKEN: "{{ CLOUDFLARE_TOKEN }}"
+          TUNNEL_DNS_RESOLVER_ADDRS: 10.2.6.13
         command: tunnel run
