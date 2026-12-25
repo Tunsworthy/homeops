@@ -8,3 +8,6 @@ hosts:
   pi5:
     environment: hosts
     runner: dockerdesktop
+  archer:
+    environment: ai
+    runner: archer
